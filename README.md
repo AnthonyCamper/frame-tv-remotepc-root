@@ -114,6 +114,15 @@ The lab stops its container and HTTP server automatically after receiving the
 proof, or on Ctrl-C. The Remote PC profile saved on the TV is temporary; delete
 it from the Remote PC UI when finished.
 
+## Troubleshooting
+
+- If the TV times out instead of reaching the RDP/SMB services, check the host
+  firewall for inbound TCP `3389`, `445`, and the HTTP port.
+- If TCP `445` is already in use on the host, stop the other SMB server first.
+  On WSL with mirrored networking, Windows' own SMB service may hold `445`; run
+  the lab on another LAN host or free `445` before starting it.
+- The password must be entered exactly, including the literal `${IFS}` tokens.
+
 ## Verification without SDB
 
 The proof is verified in two independent ways:
